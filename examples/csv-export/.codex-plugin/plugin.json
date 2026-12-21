@@ -1,0 +1,6 @@
+{
+  "name": "csv-export",
+  "version": "1.0.0",
+  "description": "Export a supplied table to a CSV file.",
+  "skills": "./skills/"
+}

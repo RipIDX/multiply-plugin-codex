@@ -1,0 +1,6 @@
+interface:
+  display_name: "Mega Pack Studio"
+  short_description: "Match each brief to the right production workflow"
+  default_prompt: "Turn my brief into the requested deliverable and check it."
+policy:
+  allow_implicit_invocation: true

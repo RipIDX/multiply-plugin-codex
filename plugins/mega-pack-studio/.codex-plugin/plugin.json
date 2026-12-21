@@ -1,0 +1,32 @@
+{
+  "name": "mega-pack-studio",
+  "version": "2.1.0",
+  "description": "Choose a production workflow from the requested deliverable. Handle mixed briefs that mention design, code, copy, video or 3D without starting unrelated work.",
+  "author": {
+    "name": "Mega Pack contributors"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Mega Pack Studio",
+    "shortDescription": "From brief to deliverable",
+    "longDescription": "Turn a short creative or engineering brief into the requested deliverable. The skill distinguishes what to build from the topic, source material and constraints. For example, a landing page about a 3D course calls for web design. A request to model a chair and display it on that page calls for two coordinated steps. Includes practical guides for web design, editing, video, 3D and software tasks. Uses the host model and available tools. Does not install apps, provide paid services or connect external accounts. Some outputs require a compatible runtime or an authenticated integration. Add project-specific rules for your own plugins. Local package import needs Python and installation requires Codex CLI.",
+    "developerName": "Mega Pack contributors",
+    "category": "Productivity",
+    "capabilities": [
+      "Brief interpretation",
+      "Workflow selection",
+      "Deliverable verification",
+      "Project plugin rules"
+    ],
+    "defaultPrompt": [
+      "Build a mobile landing page for a Blender class using the attached poster.",
+      "Model a chair and feature it on a product page.",
+      "Use my installed csv-export plugin for exporting tables, except when only reading a CSV."
+    ],
+    "brandColor": "#144C48",
+    "brandColorDark": "#7EEAC9",
+    "composerIcon": "./assets/mark.svg",
+    "logo": "./assets/mark.svg"
+  },
+  "repository": "https://github.com/RipIDX/multiply-plugin-codex"
+}
