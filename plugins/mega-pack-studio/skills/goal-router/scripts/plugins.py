@@ -11,6 +11,8 @@ import subprocess
 import tempfile
 import zipfile
 
+from compatibility import Compatibility, read
+
 HOME = Path.cwd() / ".mega-pack"
 ROUTES = HOME / "routes.json"
 PLUGINS = HOME / "plugins"
@@ -31,13 +33,6 @@ def relative(value):
             or PureWindowsPath(value).is_reserved()):
         raise ValueError(f"Invalid package path: {value!r}")
     return Path(value)
-
-
-def read(path):
-    data = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise ValueError(f"Expected a JSON object in {path}")
-    return data
 
 
 def write(path, data):
@@ -82,15 +77,39 @@ def unpack(source, stage):
     return roots[0]
 
 
-def validate(root):
-    manifest = read(root / ".codex-plugin/plugin.json")
-    name = plugin_name(manifest.get("name"))
-    for field in ("skills", "mcpServers", "hooks", "apps", "agents"):
-        value = manifest.get(field)
-        for ref in value if isinstance(value, list) else [value]:
-            if isinstance(ref, str) and not (root / relative(ref)).exists():
-                raise ValueError(f"Missing {field} resource: {ref}")
+def check(candidate=None, standalone=None):
+    audit = Compatibility()
+    audit.plugin(Path(__file__).resolve().parents[3], "mega-pack-studio")
+    for path in sorted(PLUGINS.glob("*")):
+        name = plugin_name(path.name)
+        if path.is_symlink() or read(path/".codex-plugin/plugin.json").get("name") != name:
+            raise ValueError(f"Staged plugin name mismatch: {path}")
+        audit.plugin(path, name)
+    name = None
+    if candidate:
+        name = plugin_name(read(candidate/".codex-plugin/plugin.json").get("name"))
+        audit.plugin(candidate, name)
+    if standalone:
+        audit.skill(standalone, "standalone")
+    audit.report()
     return name
+
+
+def preview(source):
+    if not source:
+        return check()
+    if source.is_symlink():
+        raise ValueError("Select the original file or folder")
+    if source.name == "SKILL.md":
+        return check(standalone=source)
+    if (source/"SKILL.md").is_file() and not (source/".codex-plugin/plugin.json").exists():
+        return check(standalone=source/"SKILL.md")
+    if source.is_dir():
+        if source.resolve() == Path(__file__).resolve().parents[3] or source.resolve().parent == PLUGINS.resolve():
+            return check()
+        return check(source)
+    with tempfile.TemporaryDirectory() as temp:
+        return check(unpack(source, Path(temp)/"bundle"))
 
 
 def catalog():
@@ -108,7 +127,7 @@ def add(source, routes):
     HOME.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=HOME) as temp:
         root = unpack(source, Path(temp) / "bundle")
-        name = validate(root)
+        name = check(root)
         dest = PLUGINS / name
         if name in routes or dest.exists():
             raise ValueError("Already registered. Use link to change routing or install to enable a staged plugin.")
@@ -126,6 +145,7 @@ def add(source, routes):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
+    sub.add_parser("check").add_argument("source", nargs="?", type=Path)
     for action in ("add", "link", "install", "list", "unlink"):
         cmd = sub.add_parser(action)
         if action == "add":
@@ -139,6 +159,8 @@ def main():
     for path in (HOME, PLUGINS, HOME/".agents", CATALOG.parent, ROUTES, CATALOG):
         if path.is_symlink():
             raise ValueError(f"Expected a local path: {path}")
+    if args.action == "check":
+        return preview(args.source)
     routes = read(ROUTES) if ROUTES.exists() else {}
     if args.action == "list":
         print(json.dumps(routes, ensure_ascii=False, indent=2))
@@ -156,7 +178,8 @@ def main():
     else:
         name = plugin_name(args.name)
         root = PLUGINS / name
-        if root.is_symlink() or validate(root) != name:
+        check()
+        if not root.is_dir():
             raise ValueError("Staged plugin name mismatch")
         write(CATALOG, catalog())
         subprocess.run(["codex", "plugin", "marketplace", "add", str(HOME)], check=True)

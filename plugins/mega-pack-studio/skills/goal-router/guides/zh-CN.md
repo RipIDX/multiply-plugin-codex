@@ -34,3 +34,11 @@ python3 plugins/mega-pack-studio/skills/goal-router/scripts/plugins.py unlink cs
 ```
 
 最后一条命令仅移除选择规则。Codex 仍可独立调用已安装的插件。规则只适用于当前项目。请保留 `.mega-pack/` 目录，在其他项目中也应将其加入 Git 忽略列表。如果无法访问文件，规则只在当前会话中有效。遇到问题时，请检查 `codex plugin list`、当前目录和服务访问权限。
+
+## 兼容性检查
+
+可以直接说「检查插件和技能的兼容性」，也可以附上插件 ZIP。在仓库根目录执行以下命令。不指定路径时会检查主插件和 .mega-pack/plugins 中的插件。也可指定插件目录、ZIP 或 SKILL.md 文件。错误会阻止导入和安装，警告需要单独查看。检查不会运行插件代码，也不会验证服务连接。
+
+```sh
+python3 plugins/mega-pack-studio/skills/goal-router/scripts/plugins.py check
+```

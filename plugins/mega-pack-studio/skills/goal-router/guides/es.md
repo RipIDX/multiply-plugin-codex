@@ -34,3 +34,11 @@ python3 plugins/mega-pack-studio/skills/goal-router/scripts/plugins.py unlink cs
 ```
 
 El último comando elimina solo la regla de selección. Codex aún puede elegir plugins instalados por separado. Las reglas se aplican al proyecto actual. Conserva la carpeta `.mega-pack/` en su sitio y exclúyela de Git en otros proyectos. Sin acceso a archivos, la regla dura solo durante la conversación. Si algo falla, revisa `codex plugin list`, el directorio actual y el acceso al servicio.
+
+## Comprobar compatibilidad
+
+Pide «Comprueba la compatibilidad de los plugins y las habilidades» o adjunta un ZIP. Ejecuta el comando desde la raíz del repositorio. Sin ruta revisa el paquete principal y los plugins de .mega-pack/plugins. Puedes indicar una carpeta de plugin, un ZIP o un archivo SKILL.md. Los errores bloquean la importación y la instalación. Revisa las advertencias. La prueba no ejecuta el código del plugin ni verifica el acceso a servicios.
+
+```sh
+python3 plugins/mega-pack-studio/skills/goal-router/scripts/plugins.py check
+```

@@ -34,3 +34,11 @@ python3 plugins/mega-pack-studio/skills/goal-router/scripts/plugins.py unlink cs
 ```
 
 The last command removes only the routing rule. Independently installed plugins can still be selected by Codex. Rules apply in the current project. Keep `.mega-pack/` in place and ignore it in Git when working elsewhere. Without file access, rules last only for the conversation. If a plugin is missing, verify `codex plugin list`, your current directory and service access.
+
+## Compatibility check
+
+Ask “Check plugin and skill compatibility” or attach a plugin ZIP. Run the command below from the repository root. Without a path it checks the host and plugins staged in .mega-pack/plugins. Supply a plugin folder, ZIP or SKILL.md to check a candidate. Errors block import and installation. Review warnings separately. The check does not run plugin code or test service access.
+
+```sh
+python3 plugins/mega-pack-studio/skills/goal-router/scripts/plugins.py check
+```

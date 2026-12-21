@@ -103,3 +103,46 @@ class Plugins(unittest.TestCase):
         rules.write_text("invalid")
         self.cli("link", "my-csv", "--when", "Export", success=False)
         self.assertEqual(rules.read_text(), "invalid")
+
+    def test_check_does_not_import(self):
+        self.assertIn("OK", self.cli("check", self.src))
+        self.assertIn("OK", self.cli("check", self.skill))
+        self.assertFalse(self.local.exists())
+
+    def test_invalid_skill_blocks_add_and_install(self):
+        self.cli("add", self.src, "--when", "CSV")
+        bad = "---\nname: export-csv\n---\nNo description"
+        self.skill.write_text(bad)
+        self.cli("check", self.src, success=False)
+        (self.local/"plugins/my-csv/skills/export-csv/SKILL.md").write_text(bad)
+        self.cli("check", success=False)
+        self.cli("install", "my-csv", success=False)
+
+    def test_duplicate_skill_blocks_import(self):
+        second = self.src/"skills/another/SKILL.md"
+        second.parent.mkdir()
+        second.write_bytes(self.skill.read_bytes())
+        self.cli("add", self.src, "--when", "CSV", success=False)
+        self.assertFalse(self.local.joinpath("routes.json").exists())
+
+    def test_conflicting_mcp_servers(self):
+        f = self.src/".mcp.json"
+        f.write_text(json.dumps({"mcpServers":{"data":{"command":"node","args":["server.js"]}}}))
+        self.cli("add", self.src, "--when", "CSV")
+        data = json.loads(self.manifest.read_text())
+        data["name"] = "other"
+        self.manifest.write_text(json.dumps(data))
+        self.cli("add", self.src, "--when", "another", success=False)
+        self.assertFalse((self.local/"plugins/other").exists())
+        f.unlink()
+        self.assertIn("WARNING", self.cli("check", self.src))
+
+    def test_zip_check_and_hook_overlap(self):
+        hooks = self.src/"hooks.json"
+        hooks.write_text(json.dumps({"hooks":{"Stop":[{"hooks":[{"type":"command","command":"echo ok"}]}]}}))
+        self.cli("add", self.src, "--when", "CSV")
+        archive = self.root/"new.zip"
+        with zipfile.ZipFile(archive, "w") as out:
+            out.writestr(".codex-plugin/plugin.json", '{"name":"extra","hooks":"./hooks.json"}')
+            out.write(hooks,"hooks.json")
+        self.assertIn("Stop", self.cli("check", archive))
