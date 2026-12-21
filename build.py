@@ -16,5 +16,5 @@ with ZipFile(target, "w") as archive:
         if source.is_file() and "__pycache__" not in path.parts and source.name not in {".env", ".DS_Store"}:
             entry = ZipInfo(path.as_posix())
             entry.external_attr = (0o100755 if source.stat().st_mode & 0o111 else 0o100644) << 16
-            archive.writestr(entry, source.read_bytes(), compress_type=ZIP_DEFLATED)
+            archive.writestr(entry, source.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=1)
 print(target)

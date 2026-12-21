@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "dcc-mcp": {
+      "url": "http://127.0.0.1:9765/mcp"
+    },
+    "openbrowser": {
+      "command": "uvx",
+      "args": [
+        "openbrowser-ai",
+        "--mcp"
+      ]
+    },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "figma": {
+      "type": "http",
+      "url": "https://mcp.figma.com/mcp",
+      "oauth_resource": "https://mcp.figma.com/mcp"
+    },
+    "remotion": {
+      "url": "https://remotion.dev/mcp"
+    }
+  }
+}

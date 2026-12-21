@@ -1,6 +1,0 @@
-{
-  "name": "context7",
-  "version": "1.0.1",
-  "description": "MCP connection for context7. Skills are included in mega-pack-studio.",
-  "mcpServers": "./.mcp.json"
-}
