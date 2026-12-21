@@ -1,6 +1,6 @@
 {
   "name": "mega-pack-studio",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Choose a production workflow from the requested deliverable. Handle mixed briefs that mention design, code, copy, video or 3D without starting unrelated work.",
   "author": {
     "name": "Mega Pack contributors"
@@ -9,7 +9,7 @@
   "interface": {
     "displayName": "Mega Pack Studio",
     "shortDescription": "From brief to deliverable",
-    "longDescription": "Turn a short creative or engineering brief into the requested deliverable. The skill distinguishes what to build from the topic, source material and constraints. For example, a landing page about a 3D course calls for web design. A request to model a chair and display it on that page calls for two coordinated steps. Includes practical guides for web design, editing, video, 3D and software tasks. Uses the host model and available tools. Does not install apps, provide paid services or connect external accounts. Some outputs require a compatible runtime or an authenticated integration. Add project-specific rules for your own plugins. Local package import needs Python and installation requires Codex CLI.",
+    "longDescription": "A goal router and 88 bundled skills for design, video, engineering, writing, documents and 3D. Includes scripts and references. Five optional MCP connections are available separately in the GitHub marketplace. Local rendering requires compatible tools. Large Stickman media sets are available separately.",
     "developerName": "Mega Pack contributors",
     "category": "Productivity",
     "capabilities": [

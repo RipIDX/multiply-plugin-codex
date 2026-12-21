@@ -1,0 +1,21 @@
+{
+  "design-dna": "https://github.com/zanwei/design-dna/tree/593e39bc9e3652734653bd75544a333d7d43615e",
+  "anatomy": "https://github.com/wheresryan22/anatomy/tree/1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+  "md": "https://github.com/yitianlian/markitdown-skill/tree/bb8036450ea38d90c389fb8c9c4812e0e3e55c6d",
+  "hallmark": "https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+  "graphify": "https://github.com/Graphify-Labs/graphify/tree/2229fd5871a460d383406b889fe3ba1f7108a418",
+  "humanizer": "https://github.com/blader/humanizer/tree/772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+  "impeccable": "https://github.com/pbakaus/impeccable/tree/509ebf43a9540fce3ce67f904ce05768db76649d",
+  "cloudflare-security-audit-skill": "https://github.com/nightmaregaming6969-art/cloudflare-security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+  "stickman-video-director": "https://github.com/doorlessai/stickman-video-director/tree/d0a258a6d01139b2671c23f39d218ad15f287da2",
+  "hyperframes": "https://github.com/heygen-com/hyperframes/tree/148faad757026b1a9cd9308c43c0d9bd1d762058",
+  "superpowers": "https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195",
+  "ponytail": "https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+  "agentic-awesome-skills": "https://github.com/sickn33/agentic-awesome-skills/tree/00e4e7d6328ffeaf5f4c052a509a7cddbbb15f0a",
+  "remotion-mcp": "https://github.com/remotion-dev/agent-plugin/tree/cc35c076a57cc4e156258dca3d28d8aadaa79887",
+  "context7": "https://github.com/upstash/context7/tree/5f04eb8aa04804db08f0a4b5c6e79811cfbdc05c/plugins/codex/context7",
+  "remotion": "https://github.com/remotion-dev/codex-plugin/tree/9312bba9055a3e38ee765caadaa611ae77bb9c45",
+  "figma": "https://github.com/openai/plugins/tree/9eb71b6f05d57134d5f7ec35875f9e6bf0338eb4/plugins/figma",
+  "browser": "https://github.com/billy-enrizky/openbrowser-ai/tree/b8b0fb50fc6e187c81918eb15c44ed7aa002bae0/plugin",
+  "blender-skills": "https://github.com/dcc-mcp/dcc-mcp-agent-plugins/tree/eb11c8647c6fc35872e77bd5c75e8deeb0666ef9/plugins/dcc-mcp"
+}

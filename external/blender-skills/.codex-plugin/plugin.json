@@ -1,0 +1,6 @@
+{
+  "name": "dcc-mcp",
+  "version": "1.0.1",
+  "description": "MCP connection for dcc-mcp. Skills are included in mega-pack-studio.",
+  "mcpServers": "./.mcp.json"
+}

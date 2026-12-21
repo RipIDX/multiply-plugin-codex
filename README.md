@@ -1,12 +1,12 @@
 <p align="center"><img src="plugins/mega-pack-studio/assets/mark.svg" width="88" alt="Mega Pack Studio"></p>
 
-# Mega Pack Studio 2.2
+# Mega Pack Studio 2.3
 
 [Русский](plugins/mega-pack-studio/skills/goal-router/guides/ru.md) · [English](plugins/mega-pack-studio/skills/goal-router/guides/en.md) · [Español](plugins/mega-pack-studio/skills/goal-router/guides/es.md) · [简体中文](plugins/mega-pack-studio/skills/goal-router/guides/zh-CN.md)
 
-Один навык Codex подбирает подходящий способ работы по смыслу задачи. В комплекте 88 кратких сценариев для дизайна, видео, 3D, разработки и работы с текстом. Можно добавить свои плагины и задать исключения обычными словами.
+В одном плагине 89 навыков. Маршрутизатор goal-router определяет цель и выбирает из 88 встроенных навыков. В версии 2.3 в архив вошли их SKILL.md, справочники и скрипты. Можно добавить свои плагины и задать исключения обычными словами.
 
-[**Скачать ZIP плагина**](https://github.com/RipIDX/multiply-plugin-codex/raw/refs/heads/main/dist/mega-pack-studio-2.2.0.zip) · [Пример своего плагина](examples/csv-export) · [Справочники](plugins/mega-pack-studio/skills/goal-router/references)
+[**Скачать ZIP плагина**](https://github.com/RipIDX/multiply-plugin-codex/raw/refs/heads/main/dist/mega-pack-studio-2.3.0.zip) · [Пример своего плагина](examples/csv-export) · [Справочники](plugins/mega-pack-studio/skills/goal-router/references)
 
 | Запрос | Что выбирает модель |
 | --- | --- |
@@ -16,6 +16,15 @@
 | Перепиши подпись к видео о Figma | Редактирование текста |
 | Сохрани таблицу как CSV | Подключённый пользователем csv-export, если он доступен |
 
+## Что входит в версию 2.3
+
+При загрузке плагина выбирайте ZIP по ссылке выше. Кнопка Code → Download ZIP скачивает весь репозиторий с несколькими манифестами.
+
+- [Встроенные навыки](plugins/mega-pack-studio/skills/) включают Hyperframes, Superpowers, Ponytail, Humanizer, Impeccable, Design DNA, Hallmark, Anatomy, Graphify, MarkItDown, Stickman, Security Audit, четыре выбранных навыка Agentic Awesome Skills и навыки пяти интеграций.
+- Пять подключений MCP поставляются отдельно. Включайте только нужные. Глобальные хуки не включены. Everything Claude Code отложен.
+- Для соблюдения лимита архива из Stickman исключены только крупные коллекции ресурсов b-audio-library, b10, b6, b8, b5 и b4. При необходимости скопируйте эти папки из [исходного набора](https://github.com/doorlessai/stickman-video-director/tree/d0a258a6d01139b2671c23f39d218ad15f287da2/skills/directing-stickman-videos/assets) в plugins/mega-pack-studio/skills/stickman-video-director/assets/ при локальной установке.
+- [Источники и версии](plugins/mega-pack-studio/sources.json) и [условия использования сторонних материалов](plugins/mega-pack-studio/licenses/). Для объединения пакетов адаптированы внутренние ссылки и запуск CLI Hyperframes.
+
 ## Установка
 
 ```sh
@@ -24,6 +33,18 @@ codex plugin add mega-pack-studio@mega-pack
 ```
 
 Начните новую сессию Codex. Если вы работаете с телефона, отправьте ссылку на репозиторий в чат с доступом к проекту и попросите установить плагин в его окружении. Для установки через команды нужен Codex CLI. В клиенте без доступа к окружению загрузка ZIP в чат сама по себе плагин не устанавливает.
+
+### Дополнительные подключения
+
+```sh
+codex plugin add context7@mega-pack
+codex plugin add remotion@mega-pack
+codex plugin add figma@mega-pack
+codex plugin add browser@mega-pack
+codex plugin add dcc-mcp@mega-pack
+```
+
+Команды требуют зарегистрированного маркетплейса. Для Browser нужен uvx, для Blender — работающий шлюз DCC-MCP, для Figma — вход в аккаунт.
 
 ## Проверка совместимости
 
@@ -62,6 +83,6 @@ python3 -m unittest discover -s tests -v
 python3 build.py
 ```
 
-Исходники плагина лежат в `plugins/mega-pack-studio/`. Архив в `dist/` включает манифест, значок, навык, скрипт импорта и инструкции на четырёх языках. Файлы ваших плагинов в него не входят.
+Исходники плагина лежат в `plugins/mega-pack-studio/`. Архив в `dist/` включает один манифест, навыки, скрипт импорта и инструкции на четырёх языках. Файлы ваших плагинов в него не входят.
 
 [Лицензия GPLv3](LICENSE)

@@ -1,0 +1,24 @@
+{
+  "repository": "https://github.com/dcc-mcp/dcc-cua.git",
+  "commit": "407adb229cce6c713dbf7bb2745c9d643722b756",
+  "skill_path": "plugins/dcc-cua-computer-use/skills/dcc-model-quality",
+  "upstream_sha256": {
+    "LICENSE": "b497f43f3f2affae408c4926dfcef62b5725e231a2976f2f24ee4aa3f2e152a7",
+    "SKILL.md": "b2831b8cd0b22d5e7400d31a87cf9e0c73d0b679cd42f7d078bc6ddf3bc53a4d",
+    "references/host-tools.md": "c5f67a7e54982c8f6052f4dd05fe13209f1e4a715d4267b3c8fa89c81c73a8e6",
+    "scripts/check_obj.py": "3e091997fcbeaed44f6a71efc54e88555ccd46512735df0eaff89aaf78b8f1b2"
+  },
+  "projection": {
+    "SKILL.md": "metadata.dcc-mcp.version -> \"0.19.151\"",
+    "LICENSE": "bundled upstream license -> MIT-0",
+    "SKILL.md.license": "MIT -> MIT-0",
+    "agents/openai.yaml": "Codex interface metadata for the DCC-MCP suite"
+  },
+  "sha256": {
+    "LICENSE": "0f10111e45e6f21b81886b0caabd92b3c4165c635c1efff90547389ba5567cbf",
+    "SKILL.md": "f36cb602122fbdcb1399ddd07c47d76e787b8aae8a68a448a302092167a7a5f8",
+    "agents/openai.yaml": "1f37f057ed33aac07ba9ff2ef79c9c486f3f6e7e576ccdca9832f0fa80368d2e",
+    "references/host-tools.md": "c5f67a7e54982c8f6052f4dd05fe13209f1e4a715d4267b3c8fa89c81c73a8e6",
+    "scripts/check_obj.py": "3e091997fcbeaed44f6a71efc54e88555ccd46512735df0eaff89aaf78b8f1b2"
+  }
+}
