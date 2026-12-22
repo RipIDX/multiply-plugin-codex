@@ -6,7 +6,7 @@
 
 В одном плагине 89 навыков. Маршрутизатор goal-router определяет цель и выбирает из 88 встроенных навыков. В пакет входят полная медиатека Stickman, пять настроек MCP и пять хуков. Можно добавить свои плагины и задать исключения обычными словами.
 
-[**Скачать ZIP плагина**](https://github.com/RipIDX/multiply-plugin-codex/archive/refs/tags/mega-pack-studio-3.0.0.zip) · [Пример своего плагина](examples/csv-export) · [Справочники](plugins/mega-pack-studio/skills/goal-router/references)
+[**Скачать для импорта — 88,5 МБ**](https://raw.githubusercontent.com/RipIDX/multiply-plugin-codex/main/dist/mega-pack-studio-3.0.0-compact.zip) · [Full с медиатекой для локального использования](https://github.com/RipIDX/multiply-plugin-codex/archive/refs/tags/mega-pack-studio-3.0.0.zip) · [Пример своего плагина](examples/csv-export) · [Справочники](plugins/mega-pack-studio/skills/goal-router/references)
 
 | Запрос | Что выбирает модель |
 | --- | --- |
@@ -18,7 +18,7 @@
 
 ## Что входит в версию 3.0
 
-При загрузке плагина выбирайте ZIP по ссылке выше. Кнопка Code → Download ZIP скачивает весь репозиторий с несколькими манифестами.
+Для загрузчика с лимитом 512 МБ выбирайте Compact. После распаковки он занимает 121,4 МБ. В нём сохранены все 89 навыков, скрипты, пять настроек MCP и пять хуков. Из шести коллекций Stickman исключены тяжёлые аудио, видео и растровые изображения. Полная медиатека остаётся в Full и при установке из GitHub через CLI. Кнопка Code → Download ZIP скачивает весь репозиторий с несколькими манифестами.
 
 - [Встроенные навыки](plugins/mega-pack-studio/skills/) включают Hyperframes, Superpowers, Ponytail, Humanizer, Impeccable, Design DNA, Hallmark, Anatomy, Graphify, MarkItDown, Stickman, Security Audit, четыре выбранных навыка Agentic Awesome Skills и навыки пяти интеграций.
 - Все подключения объявлены в одном [файле MCP](plugins/mega-pack-studio/.mcp.json). Восстановлены наборы b-audio-library, b10, b6, b8, b5 и b4. Everything Claude Code отложен.
@@ -72,9 +72,12 @@ python3 plugins/mega-pack-studio/skills/goal-router/scripts/plugins.py check exa
 
 ```sh
 python3 build.py
+python3 build.py --mode compact
 python3 -m unittest discover -s tests -v
 ```
 
 Исходники плагина лежат в `plugins/mega-pack-studio/`. После сборки архив в `dist/` включает один манифест, навыки, скрипт импорта и инструкции на четырёх языках. Файлы ваших плагинов в него не входят.
 
 [Лицензия GPLv3](LICENSE)
+
+Если ваш клиент запрещает хуки или MCP, команда `python3 build.py --mode skills` собирает архив без них. Оба варианта для импорта проверяются по размеру до и после распаковки.
