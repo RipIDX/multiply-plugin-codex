@@ -6,7 +6,7 @@
 
 В одном плагине 89 навыков. Маршрутизатор goal-router определяет цель и выбирает из 88 встроенных навыков. В пакет входят полная медиатека Stickman, пять настроек MCP и пять хуков. Можно добавить свои плагины и задать исключения обычными словами.
 
-[**Скачать ZIP плагина**](https://github.com/RipIDX/multiply-plugin-codex/releases/download/v3.0.0/mega-pack-studio-3.0.0.zip) · [Пример своего плагина](examples/csv-export) · [Справочники](plugins/mega-pack-studio/skills/goal-router/references)
+[**Скачать ZIP плагина**](https://github.com/RipIDX/multiply-plugin-codex/archive/refs/tags/mega-pack-studio-3.0.0.zip) · [Пример своего плагина](examples/csv-export) · [Справочники](plugins/mega-pack-studio/skills/goal-router/references)
 
 | Запрос | Что выбирает модель |
 | --- | --- |
@@ -75,6 +75,6 @@ python3 build.py
 python3 -m unittest discover -s tests -v
 ```
 
-Исходники плагина лежат в `plugins/mega-pack-studio/`. Архив в `dist/` включает один манифест, навыки, скрипт импорта и инструкции на четырёх языках. Файлы ваших плагинов в него не входят.
+Исходники плагина лежат в `plugins/mega-pack-studio/`. После сборки архив в `dist/` включает один манифест, навыки, скрипт импорта и инструкции на четырёх языках. Файлы ваших плагинов в него не входят.
 
 [Лицензия GPLv3](LICENSE)
